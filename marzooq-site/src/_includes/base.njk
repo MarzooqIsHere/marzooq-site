@@ -23,19 +23,46 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "Marzooq Subhani",
-  "url": "https://marzooq.co.uk/",
-  "image": "https://marzooq.co.uk/images/portrait-brandon-hill.jpg",
-  "description": "Mathematics and Philosophy student at the University of Bristol, writer and photographer from Cardiff.",
-  "homeLocation": { "@type": "Place", "name": "Cardiff, Wales" },
-  "alumniOf": { "@type": "CollegeOrUniversity", "name": "University of Bristol" },
-  "knowsAbout": ["Philosophy", "Ethics", "Social and political philosophy", "Philosophy of religion", "Islamic philosophy", "Photography"],
-  "sameAs": [
-    "https://groundedbymarzooq.substack.com",
-    "https://www.instagram.com/mrzq.jpg",
-    "https://www.instagram.com/marzooqishere",
-    "https://www.linkedin.com/in/marzooq/"
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://marzooq.co.uk/#website",
+      "url": "https://marzooq.co.uk/",
+      "name": "Marzooq Subhani",
+      "alternateName": ["Marzooq", "marzooq.co.uk"],
+      "inLanguage": "en-GB",
+      "publisher": { "@id": "https://marzooq.co.uk/#person" }
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": "https://marzooq.co.uk/#profile",
+      "url": "https://marzooq.co.uk/",
+      "name": "Marzooq Subhani",
+      "isPartOf": { "@id": "https://marzooq.co.uk/#website" },
+      "mainEntity": { "@id": "https://marzooq.co.uk/#person" }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://marzooq.co.uk/#person",
+      "name": "Marzooq Subhani",
+      "alternateName": "Marzooq",
+      "givenName": "Marzooq",
+      "familyName": "Subhani",
+      "url": "https://marzooq.co.uk/",
+      "image": "https://marzooq.co.uk/images/portrait-brandon-hill.jpg",
+      "description": "Mathematics and Philosophy student at the University of Bristol, president of the University of Bristol Academic Research Society, writer of the Substack Grounded, and photographer from Cardiff.",
+      "homeLocation": { "@type": "Place", "name": "Cardiff, Wales" },
+      "affiliation": { "@type": "CollegeOrUniversity", "name": "University of Bristol", "url": "https://www.bristol.ac.uk/" },
+      "memberOf": { "@type": "Organization", "name": "University of Bristol Academic Research Society (ResSoc)", "url": "https://www.bristolsu.org.uk/groups/academic-research-society-ressoc" },
+      "knowsAbout": ["Philosophy", "Ethics", "Social and political philosophy", "Philosophy of religion", "Islamic philosophy", "Photography"],
+      "sameAs": [
+        "https://www.linkedin.com/in/marzooq/",
+        "https://groundedbymarzooq.substack.com",
+        "https://www.instagram.com/marzooqishere",
+        "https://www.instagram.com/mrzq.jpg",
+        "https://github.com/MarzooqIsHere"
+      ]
+    }
   ]
 }
 </script>

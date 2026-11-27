@@ -97,7 +97,7 @@ Lightbox "Details +" button (closed by default; stays open while flicking throug
 
 ## SEO
 
-Sitemap, robots.txt (disallows /admin), per-page `description` front matter, canonical + Open Graph + Twitter tags, JSON-LD Person on the home page (`sameAs`: Substack, both Instagrams, LinkedIn). Google Search Console verified via a DNS TXT record; sitemap submitted (check). Remaining growth is off-site: link marzooq.co.uk from his bios and profiles.
+Sitemap, robots.txt (disallows /admin), per-page `description` front matter, canonical + Open Graph + Twitter tags. JSON-LD `@graph` on the home page: WebSite (alternateName "Marzooq"), ProfilePage, Person (given/family name, alternateName "Marzooq", University of Bristol affiliation, ResSoc memberOf with the SU page URL, `sameAs`: LinkedIn, Substack, both Instagrams, GitHub). Home `<h1>` contains the amber "Marzooq Subhani · Cardiff · Bristol" line plus the tagline (`.hero-title`), so his name is in the headline (27 Nov 2026). Google Search Console verified via a DNS TXT record; sitemap submitted. Remaining growth is off-site: links to marzooq.co.uk from his profiles (LinkedIn done, he believes; he can't add it to the SU ResSoc page).
 
 ## Analytics, footer, print
 
