@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import { createHash } from "node:crypto";
 import jpeg from "jpeg-js";
 import sharp from "sharp";
 import path from "node:path";
@@ -73,6 +74,28 @@ async function fetchCovers() {
   }));
 }
 
+// Covers for articles published elsewhere, given as a web address: save a small copy before each
+// build, so visitors never load images from other sites and a moved image doesn't break the page.
+const isRemote = (url) => /^https?:\/\//.test(url || "");
+const articleCoverPath = (url) => `/images/covers/auto/article-${createHash("sha1").update(url).digest("hex").slice(0, 12)}.jpg`;
+async function fetchArticleCovers() {
+  let articles = [];
+  try { articles = JSON.parse(fs.readFileSync("src/_data/writing.json")).articles || []; } catch (e) { return; }
+  fs.mkdirSync("src/images/covers/auto", { recursive: true });
+  await Promise.all(articles.map(async ({ cover }) => {
+    if (!isRemote(cover)) return;
+    const file = "src" + articleCoverPath(cover);
+    if (fs.existsSync(file)) return;
+    try {
+      const res = await fetch(cover, { signal: AbortSignal.timeout(10000) });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      await sharp(Buffer.from(await res.arrayBuffer())).rotate().resize(640, 427, { fit: "cover" }).jpeg({ quality: 80 }).toFile(file);
+    } catch (e) {
+      console.warn(`[writing] couldn't save cover ${cover} (${e.message})`);
+    }
+  }));
+}
+
 export default function (eleventyConfig) {
   // "Canon EOS 550D · 18-55mm at 55mm · f/6.3 · 1/200s · ISO 200" for the lightbox Details line.
   eleventyConfig.addFilter("exifLine", (x) => {
@@ -124,6 +147,7 @@ export default function (eleventyConfig) {
   });
 
   eleventyConfig.on("eleventy.before", fetchCovers);
+  eleventyConfig.on("eleventy.before", fetchArticleCovers);
   // Spine for a Shelf book: height/width vary per title (stable), colour from its cover (or a cloth colour)
   const CLOTHS = ["#5A3A2A", "#2E3A34", "#6B5A3E", "#3B2F4A", "#7A4A2A", "#2A3A4A", "#4A2A2A", "#3E4A2E"];
   const spineCache = new Map();
@@ -182,19 +206,27 @@ export default function (eleventyConfig) {
     `<span class="l-en" lang="en">${en}</span><span class="l-cy" lang="cy" data-nosnippet>${cy || en}</span>`
   );
 
-  // Featured essays: match the URLs picked in the admin page to posts from the Substack feed.
-  // If none are picked, show the three latest posts.
-  eleventyConfig.addFilter("featuredPosts", (writing, posts) => {
-    const picked = (writing && writing.featured) || [];
-    if (!picked.length) return posts.slice(0, 3);
-    return picked
-      .map((f) => {
-        const clean = (u) => (u || "").split("?")[0].replace(/\/$/, "");
-        const post = posts.find((p) => clean(p.url) === clean(f.url));
-        if (!post) return null;
-        return { ...post, subtitle: f.blurb || post.subtitle };
-      })
-      .filter(Boolean);
+  // Everything he has written, newest first: Substack posts (automatic) plus pieces published
+  // elsewhere (added in the admin page). Links listed under `hidden` are left out.
+  eleventyConfig.addFilter("allWriting", (writing, posts) => {
+    const clean = (u) => (u || "").trim().split(/[?#]/)[0].replace(/\/$/, "");
+    const hidden = new Set(((writing && writing.hidden) || []).map(clean));
+    const elsewhere = ((writing && writing.articles) || []).filter((a) => a.title && a.url);
+    return [...elsewhere, ...(posts || []).map((p) => ({ ...p, publication: "Grounded" }))]
+      .filter((a) => !hidden.has(clean(a.url)))
+      .sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
+  });
+
+  // Cover for a piece in the Writing list: the copy fetched before the build, else the original.
+  eleventyConfig.addFilter("articleCover", (url) => {
+    if (!isRemote(url) || url.includes("substack-post-media")) return url || "";
+    return fs.existsSync("src" + articleCoverPath(url)) ? articleCoverPath(url) : url;
+  });
+
+  // "2026-12-31" → "December 2026"
+  eleventyConfig.addFilter("monthYear", (d) => {
+    const t = new Date(d);
+    return !d || isNaN(t) ? "" : t.toLocaleDateString("en-GB", { month: "long", year: "numeric", timeZone: "UTC" });
   });
 
   // Photos with a map pin, as plain data for the map script.

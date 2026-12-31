@@ -71,16 +71,27 @@ collections:
                   - { name: iso, label: "ISO (e.g. ISO 200)", widget: string, required: false }
 
       - name: writing
-        label: Featured writing
+        label: Writing
         file: marzooq-site/src/_data/writing.json
         fields:
-          - name: featured
-            label: Featured essays
-            hint: "Paste the Substack link. Title and cover image are pulled from Substack automatically. Leave the list empty to show your three latest posts."
+          - name: articles
+            label: Articles published elsewhere
+            hint: "Epigram, Now In A Minute Media and so on. Grounded posts appear by themselves, so don't add them here. The list on the site sorts by date, newest first."
             widget: list
+            summary: "{{fields.title}} ({{fields.publication}})"
             fields:
-              - { name: url, label: Substack link, widget: string }
-              - { name: blurb, label: "Blurb (optional, replaces the Substack subtitle)", widget: string, required: false }
+              - { name: title, label: Title, widget: string }
+              - { name: url, label: Link to the article, widget: string }
+              - { name: publication, label: "Published in (e.g. Epigram, Now In A Minute Media)", widget: string }
+              - { name: date, label: Date published, widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false }
+              - { name: subtitle, label: "Subtitle (one line)", widget: string, required: false }
+              - { name: cover, label: "Cover image (upload one, or paste an image address)", widget: image, required: false }
+          - name: hidden
+            label: Hide from the site
+            hint: "Paste the link of any Grounded post you don't want listed."
+            widget: list
+            required: false
+            field: { name: url, label: Link, widget: string }
 
       - name: links
         label: Links

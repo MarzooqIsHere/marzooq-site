@@ -1,16 +1,13 @@
 {
-  "featured": [
+  "articles": [
     {
-      "url": "https://groundedbymarzooq.substack.com/p/the-case-for-muslim-humanities",
-      "blurb": ""
-    },
-    {
-      "url": "https://groundedbymarzooq.substack.com/p/is-civil-violence-a-good-idea",
-      "blurb": ""
-    },
-    {
-      "url": "https://groundedbymarzooq.substack.com/p/an-ode-to-my-camera",
-      "blurb": ""
+      "title": "The Renters' Rights Act was not enough",
+      "url": "https://epigram.org.uk/the-renters-rights-act-was-not-enough/",
+      "publication": "Epigram",
+      "date": "2026-12-31",
+      "subtitle": "The case for rent controls, and for tenants knowing their rights",
+      "cover": "https://images.unsplash.com/photo-1586446911746-3038e9751ac9?fm=jpg&q=80&w=1200"
     }
-  ]
+  ],
+  "hidden": []
 }

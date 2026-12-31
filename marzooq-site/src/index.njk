@@ -57,13 +57,14 @@ description: "Marzooq Subhani: Mathematics and Philosophy student at the Univers
   <div id="writing" class="writing">
     <div class="section-head">
       <h2>{% t "Writing", "Ysgrifennu" %}</h2>
-      <a href="https://groundedbymarzooq.substack.com" target="_blank" rel="noopener">{% t "All essays on Grounded", "Pob ysgrif ar Grounded" %}</a>
+      <a href="https://groundedbymarzooq.substack.com" target="_blank" rel="noopener">{% t "Grounded on Substack", "Grounded ar Substack" %}</a>
     </div>
     <div class="posts">
-      {%- for post in writing | featuredPosts(substack) %}
+      {%- for post in writing | allWriting(substack) %}
       <a class="post" href="{{ post.url }}" target="_blank" rel="noopener">
-        {% if post.cover %}<img src="{{ post.cover | substackThumb }}" srcset="{{ post.cover | substackThumb }} 320w, {{ post.cover | substackThumb(640) }} 640w" sizes="140px" data-orig="{{ post.cover }}" onerror="this.onerror=null;this.removeAttribute('srcset');this.src=this.dataset.orig" alt="" width="300" height="200" loading="lazy">{% else %}<span class="cover-blank" aria-hidden="true"></span>{% endif %}
+        {% set cover = post.cover | articleCover %}{% if cover and post.publication != "Grounded" %}<img src="{{ cover }}" alt="" width="300" height="200" loading="lazy">{% elif cover %}<img src="{{ post.cover | substackThumb }}" srcset="{{ post.cover | substackThumb }} 320w, {{ post.cover | substackThumb(640) }} 640w" sizes="140px" data-orig="{{ post.cover }}" onerror="this.onerror=null;this.removeAttribute('srcset');this.src=this.dataset.orig" alt="" width="300" height="200" loading="lazy">{% else %}<span class="cover-blank" aria-hidden="true"></span>{% endif %}
         <span class="post-text">
+          <span class="label post-meta"><span class="amber">{{ post.publication }}</span>{% if post.date %} · {{ post.date | monthYear }}{% endif %}</span>
           <span class="post-title">{{ post.title }}</span>
           <span class="post-sub">{{ post.subtitle }}</span>
         </span>

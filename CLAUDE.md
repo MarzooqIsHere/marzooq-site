@@ -6,7 +6,7 @@ Context for any Claude session working on Marzooq Subhani's personal website. Re
 
 Personal site for Marzooq Subhani (final-year Maths and Philosophy, University of Bristol; from Cardiff). Four pages:
 
-- **Home** (`/`): portrait (Brandon Hill, Bristol), bio with 3 hover notes, photo strip (3 featured photos), Now, featured writing from his Substack *Grounded*.
+- **Home** (`/`): portrait (Brandon Hill, Bristol), bio with 3 hover notes, photo strip (3 featured photos), Now, Writing (everything he has published, newest first, each labelled with where it appeared).
 - **Photography** (`/photography/`): tabs for Personal work, Commissions, and Map (MapLibre/MapTiler map of where personal photos were taken). Lightbox with "View on map".
 - **Shelf** (`/shelf/`): a bookcase. Three shelves (Philosophy and faith, Politics and power, Stories and wonder; groups in `_data/shelfGroups.json`), books in `_data/shelf.json` (editable in admin). Spines vary in size and take their colour from the cover (`spineOf` filter, jpeg-js); on desktop the shelves stand side by side (each as wide as its books); clicking a spine opens the book in a pop-up dialog, clicking the cover flips it to show his note on the back. `reading: true` adds an amber ribbon. Covers fetched from Open Library before each build into `src/images/covers/auto/` (git-ignored); `lookup: false` / `cover` / `olcover` (exact Open Library cover ID) / `isbn` / `spine` override. The Qur'an is first, with a typographic green cover. He chose this playful layout over cards and over a plain list (Nov 2026).
 - **CV** (`/cv/`): "Right now" list (entries ticked `current`), then collapsible sections (Work, Research, Leadership and volunteering, Education, Speaking and writing, Skills and languages). Bullets show in full when a section opens (he likes that; no nested collapsing).
@@ -31,7 +31,7 @@ Blog stays on Substack: https://groundedbymarzooq.substack.com (also blog.marzoo
 ## Repo layout (inside `marzooq-site/`)
 
 ```
-eleventy.config.js        filters: t (EN/CY), featuredPosts, currentEntries, mapPoints, json, dims (reads JPEG/PNG size for width/height)
+eleventy.config.js        filters: t (EN/CY), allWriting, articleCover, monthYear, currentEntries, mapPoints, json, dims (reads JPEG/PNG size for width/height)
 src/_includes/base.njk    layout: head/meta/SEO/JSON-LD Person, nav, theme + language toggles, icon footer
 src/index.njk             home (bio + tooltips in EN and CY)
 src/photography.njk       tabs (arrow keys, #personal/#commissions/#map in URL), gallery, map panel, lightbox (prev/next, keys, swipe, "n / total")
@@ -39,7 +39,7 @@ src/cv.njk                CV page
 src/404.njk, robots.njk, sitemap.njk, CNAME
 src/_data/now.json        { updated, items[] }
 src/_data/photos.json     personal[] {image, caption, location (GeoJSON string), featured}, commissions[] {image, caption}
-src/_data/writing.json    featured[] {url, blurb}  (empty list = latest 3 posts)
+src/_data/writing.json    articles[] {title, url, publication, date, subtitle, cover} published outside Substack; hidden[] links to leave out. Grounded posts merge in automatically (allWriting); remote covers are copied into images/covers/auto at build
 src/_data/cv.json         { pdf, sections[] {id, title, title_cy, entries[] {title, org, dates, sub, current, bullets[]}} }
 src/_data/substack.js     fetches the Substack RSS at build; falls back to substack_cache.json
 src/_data/build.js        build id, used as ?v= cache-buster on site.css / site.js
@@ -54,7 +54,7 @@ src/files/                CV PDF goes here (currently none: link hidden while cv
 
 ## Admin page (marzooq.co.uk/admin)
 
-Sveltia CMS, GitHub backend, he signs in with a **fine-grained GitHub token** (only this repo, Contents read/write) stored in his browser. Nothing secret is in the repo. Paths in `config.yml` are prefixed `marzooq-site/` because of the subfolder. Editable: Now, Photography (incl. map-pin `location` widget and "Show on homepage"), Featured writing, CV (incl. `current` tick box, PDF upload). Each save commits to `main` and triggers a rebuild.
+Sveltia CMS, GitHub backend, he signs in with a **fine-grained GitHub token** (only this repo, Contents read/write) stored in his browser. Nothing secret is in the repo. Paths in `config.yml` are prefixed `marzooq-site/` because of the subfolder. Editable: Now, Photography (incl. map-pin `location` widget and "Show on homepage"), Writing, CV (incl. `current` tick box, PDF upload). Each save commits to `main` and triggers a rebuild.
 
 ## Design system (agreed; don't drift)
 
