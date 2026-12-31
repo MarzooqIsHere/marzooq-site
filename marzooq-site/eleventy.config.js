@@ -212,7 +212,9 @@ export default function (eleventyConfig) {
     const clean = (u) => (u || "").trim().split(/[?#]/)[0].replace(/\/$/, "");
     const hidden = new Set(((writing && writing.hidden) || []).map(clean));
     const elsewhere = ((writing && writing.articles) || []).filter((a) => a.title && a.url);
-    return [...elsewhere, ...(posts || []).map((p) => ({ ...p, publication: "Grounded" }))]
+    // A Grounded post can be added by hand too (Substack often blocks the build); don't list it twice.
+    const added = new Set(elsewhere.map((a) => clean(a.url)));
+    return [...elsewhere, ...(posts || []).filter((p) => !added.has(clean(p.url))).map((p) => ({ ...p, publication: "Grounded" }))]
       .filter((a) => !hidden.has(clean(a.url)))
       .sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
   });

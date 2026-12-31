@@ -75,8 +75,8 @@ collections:
         file: marzooq-site/src/_data/writing.json
         fields:
           - name: articles
-            label: Articles published elsewhere
-            hint: "Epigram, Now In A Minute Media and so on. Grounded posts appear by themselves, so don't add them here. The list on the site sorts by date, newest first."
+            label: Articles
+            hint: "Epigram, Now In A Minute Media and so on. If a new Grounded post hasn't shown up a day after publishing, add it here too with Grounded as the publication (it won't be listed twice). The list on the site sorts by date, newest first."
             widget: list
             summary: "{{fields.title}} ({{fields.publication}})"
             fields:

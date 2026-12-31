@@ -39,7 +39,7 @@ src/cv.njk                CV page
 src/404.njk, robots.njk, sitemap.njk, CNAME
 src/_data/now.json        { updated, items[] }
 src/_data/photos.json     personal[] {image, caption, location (GeoJSON string), featured}, commissions[] {image, caption}
-src/_data/writing.json    articles[] {title, url, publication, date, subtitle, cover} published outside Substack; hidden[] links to leave out. Grounded posts merge in automatically (allWriting); remote covers are copied into images/covers/auto at build
+src/_data/writing.json    articles[] {title, url, publication, date, subtitle, cover} published outside Substack; hidden[] links to leave out. Grounded posts merge in from substack.js (allWriting), BUT Substack returns 403 to GitHub Actions (seen on every build checked, 31 Dec 2026), so only substack_cache.json posts show; add new Grounded posts to articles[] (deduped by URL) or the cache; remote covers are copied into images/covers/auto at build
 src/_data/cv.json         { pdf, sections[] {id, title, title_cy, entries[] {title, org, dates, sub, current, bullets[]}} }
 src/_data/substack.js     fetches the Substack RSS at build; falls back to substack_cache.json
 src/_data/build.js        build id, used as ?v= cache-buster on site.css / site.js

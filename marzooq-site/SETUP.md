@@ -53,7 +53,7 @@ Send yourself an email to test@marzooq.co.uk afterwards to check forwarding stil
 
 - **Now**: edit the lines and the "Updated" month.
 - **Photography**: add photos to Personal work or Commissions, drag to reorder, add a caption. Tick "Show on homepage" on three photos for the homepage strip. Export from Lightroom as **sRGB JPEG, ~2000px long edge, quality 80**.
-- **Writing**: Grounded posts appear by themselves (picked up every morning). Add pieces published elsewhere (Epigram, Now In A Minute Media) with a title, link, publication and date. To leave a Grounded post out, paste its link under "Hide from the site".
+- **Writing**: add each piece (Epigram, Now In A Minute Media) with a title, link, publication and date. Older Grounded posts are already there; Substack usually blocks the automatic update, so add new Grounded posts the same way. To leave a Grounded post out, paste its link under "Hide from the site".
 - **CV**: each section has entries. Tick **Current** to show an entry under "Right now"; untick it when the role ends. Upload a CV PDF to show a "Download PDF" link.
 
 Every save rebuilds the site; changes show within a couple of minutes.
